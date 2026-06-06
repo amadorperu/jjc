@@ -3,22 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JJC Ingeniería y Construcción - Prototipo Home</title>
+    <title>JJC Ingeniería y Construcción - Portal Corporativo</title>
+    <!-- Google Fonts: Montserrat (Estructura) e Inter (Lectura) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
     
     <style>
-        /* --- REGLAS GLOBALES Y VARIABLES --- */
+        /* --- VARIABLES Y CONFIGURACIÓN BASE --- */
         :root {
             --azul-corporativo: #0F2C59;
+            --azul-oscuro: #071731;
             --amarillo-industrial: #FFC107;
             --amarillo-hover: #E0A800;
             --gris-concreto: #F4F6F9;
             --gris-oscuro: #1E2229;
+            --gris-lineas: #E2E8F0;
             --blanco: #FFFFFF;
             --fuente-titulos: 'Montserrat', sans-serif;
             --fuente-cuerpo: 'Inter', sans-serif;
+            --transicion-suave: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         * {
@@ -34,21 +42,131 @@
             overflow-x: hidden;
         }
 
-        /* --- 1. HERO SECTION --- */
+        /* --- 1. MENÚ DE NAVEGACIÓN (HEADER) --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: transparent;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transicion-suave);
+            padding: 20px 0;
+        }
+
+        /* Efecto al hacer scroll down */
+        .header.scrolled {
+            background: rgba(15, 44, 89, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .logo a {
+            font-family: var(--fuente-titulos);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--blanco);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--amarillo-industrial);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transicion-suave);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        /* Transición de línea inferior en enlaces */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--amarillo-industrial);
+            transition: var(--transicion-suave);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--amarillo-industrial);
+        }
+
+        /* Botón de acción rápido en menú */
+        .nav-btn {
+            background-color: var(--amarillo-industrial);
+            color: var(--azul-corporativo) !important;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .nav-btn::after { display: none; }
+        .nav-btn:hover {
+            background-color: var(--blanco);
+            transform: translateY(-2px);
+        }
+
+        /* Menú Hamburguesa Móvil */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--blanco);
+            transition: var(--transicion-suave);
+        }
+
+        /* --- 2. HERO SECTION --- */
         .hero {
             position: relative;
             height: 100vh;
-            min-height: 600px;
+            min-height: 650px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: var(--azul-corporativo); /* Fallback si falla el video */
+            background-color: var(--azul-corporativo);
             color: var(--blanco);
             text-align: center;
             padding: 0 20px;
         }
 
-        /* Video de fondo con overlay oscuro para legibilidad */
         .hero-video {
             position: absolute;
             top: 0;
@@ -57,35 +175,33 @@
             height: 100%;
             object-fit: cover;
             z-index: 1;
-            opacity: 0.4; /* Filtro oscuro implícito */
+            opacity: 0.35;
         }
 
         .hero-content {
             position: relative;
             z-index: 2;
             max-width: 900px;
-            animation: fadeInUp 1s ease-out;
+            margin-top: 60px;
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .hero h1 {
             font-family: var(--fuente-titulos);
             font-size: 3.5rem;
             font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 20px;
+            line-height: 1.15;
+            margin-bottom: 25px;
             text-transform: uppercase;
-            letter-spacing: -1px;
         }
 
         .hero p {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             line-height: 1.6;
             margin-bottom: 40px;
-            font-weight: 400;
             color: rgba(255, 255, 255, 0.9);
         }
 
-        /* Botones B2B */
         .hero-ctas {
             display: flex;
             gap: 20px;
@@ -93,18 +209,18 @@
             flex-wrap: wrap;
         }
 
+        /* Botones generales */
         .btn {
             display: inline-block;
             padding: 16px 32px;
             font-family: var(--fuente-titulos);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 700;
             text-transform: uppercase;
             text-decoration: none;
             letter-spacing: 0.5px;
             border-radius: 4px;
-            transition: all 0.3s ease;
-            cursor: pointer;
+            transition: var(--transicion-suave);
         }
 
         .btn-primary {
@@ -115,8 +231,8 @@
 
         .btn-primary:hover {
             background-color: var(--amarillo-hover);
-            border-color: var(--amarillo-hover);
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 193, 7, 0.2);
         }
 
         .btn-secondary {
@@ -128,14 +244,14 @@
         .btn-secondary:hover {
             background-color: var(--blanco);
             color: var(--azul-corporativo);
-            transform: translateY(-2px);
+            transform: translateY(-3px);
         }
 
-        /* --- 2. SECCIÓN CONTADORES (EL FACTOR JJC) --- */
+        /* --- 3. SECCIÓN CONTADORES --- */
         .counters-section {
             background-color: var(--gris-concreto);
             padding: 80px 20px;
-            border-bottom: 4px solid var(--amarillo-industrial); /* Detalle industrial */
+            border-bottom: 4px solid var(--amarillo-industrial);
         }
 
         .counters-container {
@@ -143,46 +259,242 @@
             margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 40px;
-            text-align: center;
+            gap: 30px;
         }
 
         .counter-card {
             background: var(--blanco);
             padding: 40px 20px;
-            border-radius: 6px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.03);
             border-top: 3px solid transparent;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            transition: var(--transicion-suave);
         }
 
         .counter-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-8px);
             border-top-color: var(--amarillo-industrial);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
         }
 
         .counter-number {
             font-family: var(--fuente-titulos);
-            font-size: 3.5rem;
+            font-size: 3.2rem;
             font-weight: 800;
             color: var(--azul-corporativo);
             margin-bottom: 10px;
             display: block;
         }
 
-        .counter-title {
-            font-family: var(--fuente-cuerpo);
-            font-size: 1rem;
-            font-weight: 500;
-            color: var(--gris-oscuro);
-            line-height: 1.4;
+        /* --- 4. FORMULARIO DE CONSULTAS B2B --- */
+        .consult-section {
+            padding: 100px 20px;
+            background-color: var(--blanco);
         }
 
-        /* --- ANIMACIONES Y RESPONSIVE --- */
+        .consult-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .consult-text h2 {
+            font-family: var(--fuente-titulos);
+            font-size: 2.5rem;
+            color: var(--azul-corporativo);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .consult-text p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .info-item span {
+            color: var(--amarillo-industrial);
+            font-size: 1.3rem;
+        }
+
+        /* Estructura del Formulario */
+        .consult-form-box {
+            background: var(--gris-concreto);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--gris-lineas);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.02);
+            transition: var(--transicion-suave);
+        }
+
+        .consult-form-box:focus-within {
+            border-color: var(--azul-corporativo);
+            box-shadow: 0 15px 40px rgba(15, 44, 89, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            color: var(--azul-corporativo);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--gris-lineas);
+            background: var(--blanco);
+            border-radius: 4px;
+            font-family: var(--fuente-cuerpo);
+            font-size: 0.95rem;
+            transition: var(--transicion-suave);
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--amarillo-industrial);
+            background-color: var(--blanco);
+        }
+
+        .btn-submit {
+            width: 100%;
+            border: none;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        /* --- 5. FOOTER & LIBRO DE RECLAMACIONES --- */
+        .footer {
+            background-color: var(--gris-oscuro);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* Estilo Botón Libro de Reclamaciones */
+        .libro-reclamaciones-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            transition: var(--transicion-suave);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .libro-reclamaciones-trigger:hover {
+            border-color: var(--amarillo-industrial);
+            color: var(--amarillo-industrial);
+            background: rgba(255, 193, 7, 0.05);
+        }
+
+        /* --- 6. VENTANA MODAL (LIBRO DE RECLAMACIONES) --- */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(7, 23, 49, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--blanco);
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 40px;
+            border-radius: 8px;
+            position: relative;
+            transform: scale(0.85);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gris-concreto);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .modal-header h3 {
+            font-family: var(--fuente-titulos);
+            color: var(--azul-corporativo);
+            font-size: 1.3rem;
+        }
+
+        .close-modal {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #aaa;
+            transition: var(--transicion-suave);
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            color: var(--gris-oscuro);
+        }
+
+        /* --- ANIMACIONES GENERALES --- */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: translateY(40px);
             }
             to {
                 opacity: 1;
@@ -190,119 +502,295 @@
             }
         }
 
-        @media (max-width: 768px) {
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            .consult-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
             .hero h1 {
-                font-size: 2.2rem;
+                font-size: 2.4rem;
             }
-            .hero p {
-                font-size: 1.05rem;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
             }
-            .counters-section {
-                padding: 50px 20px;
+            
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--azul-corporativo);
+                flex-direction: column;
+                padding: 40px 20px;
+                gap: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                opacity: 0;
+                transform: translateY(-20px);
+                pointer-events: none;
+                transition: var(--transicion-suave);
             }
-            .counter-number {
-                font-size: 2.8rem;
+
+            .nav-menu.active {
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
             }
         }
     </style>
 </head>
 <body>
 
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <header class="header" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#">JJC<span>.</span></a>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link">Inicio</a></li>
+                <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+                <li><a href="#consultas" class="nav-link">Sustentabilidad</a></li>
+                <li><a href="#consultas" class="nav-link nav-btn">Consultas Técnicas</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
     <section class="hero">
-        <video class="hero-video" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200">
+        <video class="hero-video" autoplay loop muted playsinline>
             <source src="https://assets.mixkit.co/videos/preview/mixkit-heavy-construction-machinery-working-on-site-41613-large.mp4" type="video/mp4">
         </video>
-        
         <div class="hero-content">
             <h1>Construyendo la infraestructura que transforma el futuro</h1>
             <p>Más de 65 años de ingeniería de alta complejidad, solidez financiera y soluciones sostenibles para los sectores más exigentes de la región.</p>
             <div class="hero-ctas">
                 <a href="#proyectos" class="btn btn-primary">Ver Nuestros Proyectos</a>
-                <a href="#contacto" class="btn btn-secondary">Contactar a un Consultor</a>
+                <a href="#consultas" class="btn btn-secondary">Contactar un Consultor</a>
             </div>
         </div>
     </section>
 
-    <section class="counters-section">
+    <!-- SECCIÓN CONTADORES DE ÉXITO -->
+    <section class="counters-section" id="proyectos">
         <div class="counters-container">
-            
             <div class="counter-card">
                 <span class="counter-number" data-target="65">+0</span>
                 <span class="counter-title">Años de Trayectoria Ininterrumpida</span>
             </div>
-
             <div class="counter-card">
                 <span class="counter-number" data-target="150">+0</span>
                 <span class="counter-title">Megaproyectos Entregados con Éxito</span>
             </div>
-
             <div class="counter-card">
                 <span class="counter-number" data-target="20">+0M</span>
-                <span class="counter-title">Horas Hombre Sin Accidentes Incapacitantes</span>
+                <span class="counter-title">Horas Hombre Sin Accidentes</span>
             </div>
-
             <div class="counter-card">
                 <span class="counter-number" data-target="3500">+0</span>
                 <span class="counter-title">Colaboradores Activos en la Región</span>
             </div>
-
         </div>
     </section>
 
+    <!-- FORMULARIO DE CONSULTAS TÉCNICAS B2B -->
+    <section class="consult-section" id="consultas">
+        <div class="consult-container">
+            <div class="consult-text">
+                <h2>¿Tiene un requerimiento de alta ingeniería?</h2>
+                <p>Nuestros ingenieros y especialistas están preparados para evaluar la viabilidad de sus megaproyectos en infraestructura operativa, minería o energía.</p>
+                <div class="info-item"><span>✓</span> Mitigación de riesgos operativos y de costo</div>
+                <div class="info-item"><span>✓</span> Cumplimiento bajo estrictas normas de compliance internacional</div>
+                <div class="info-item"><span>✓</span> Capacidad de despliegue en entornos geográficos extremos</div>
+            </div>
+            
+            <div class="consult-form-box">
+                <form id="b2bForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" required placeholder="Ej. Ing. Carlos Mendoza">
+                    </div>
+                    <div class="form-group">
+                        <label for="empresa">Corporación / Entidad</label>
+                        <input type="text" id="empresa" required placeholder="Ej. Minera del Centro">
+                    </div>
+                    <div class="form-group">
+                        <label for="sector">Sector del Proyecto</label>
+                        <select id="sector" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="mineria">Minería de Gran Envergadura</option>
+                            <option value="infraestructura">Infraestructura Pesada / Vías</option>
+                            <option value="energia">Energía e Hidrocarburos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Detalle General del Requerimiento</label>
+                        <textarea id="mensaje" rows="4" required placeholder="Describa brevemente el alcance o los objetivos de la licitación..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit">Enviar Solicitud Técnica</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div>© 2026 JJC Ingeniería y Construcción S.A. Todos los derechos reservados.</div>
+            <!-- Botón del Libro de Reclamaciones -->
+            <a href="#" class="libro-reclamaciones-trigger" id="openLR">
+                📖 Libro de Reclamaciones
+            </a>
+        </div>
+    </footer>
+
+    <!-- VENTANA MODAL: LIBRO DE RECLAMACIONES -->
+    <div class="modal" id="modalLR">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Libro de Reclamaciones Virtual</h3>
+                <span class="close-modal" id="closeLR">&times;</span>
+            </div>
+            <form onsubmit="handleLRSubmit(event)">
+                <div class="form-group">
+                    <label>Razón Social / Nombre del Consumidor</label>
+                    <input type="text" required placeholder="Nombres completos">
+                </div>
+                <div class="form-group">
+                    <label>Documento de Identidad (DNI / RUC)</label>
+                    <input type="text" required placeholder="Número de identidad">
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Reclamación</label>
+                    <select required>
+                        <option value="reclamo">Reclamo (Disconformidad relacionada a bienes o servicios)</option>
+                        <option value="queja">Queja (Malestar o descontento respecto a la atención)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Detalle del Hecho</label>
+                    <textarea rows="4" required placeholder="Explique claramente lo sucedido..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-submit">Registrar Hoja de Reclamación</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: EFECTOS, DINÁMICA DE SCROLL Y MODALES -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Efecto Scroll en la Barra de Navegación (Header Blur)
+            const navbar = document.getElementById("navbar");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add("scrolled");
+                } else {
+                    navbar.classList.remove("scrolled");
+                }
+            });
+
+            // 2. Comportamiento Menú Responsive Móvil
+            const mobileMenu = document.getElementById("mobile-menu");
+            const navMenu = document.querySelector(".nav-menu");
+            
+            mobileMenu.addEventListener("click", () => {
+                navMenu.classList.toggle("active");
+            });
+
+            // Cerrar menú si hacen clic en un enlace (Móvil)
+            document.querySelectorAll(".nav-link").forEach(link => {
+                link.addEventListener("click", () => {
+                    navMenu.classList.remove("active");
+                });
+            });
+
+            // 3. Animación de Contadores Inteligentes (Scroll-triggered)
             const counters = document.querySelectorAll('.counter-number');
-            const speed = 60; // Controla la velocidad de la animación (menor número = más rápido)
+            const speed = 60;
 
             const startCounting = (counter) => {
                 const target = +counter.getAttribute('data-target');
                 const updateCount = () => {
-                    const count = +counter.innerText.replace(/[+\-M]/g, ''); // Limpia caracteres no numéricos para el cálculo
-                    
-                    // Determinar el incremento
+                    const count = +counter.innerText.replace(/[+\-M]/g, '');
                     const increment = Math.ceil(target / speed);
 
                     if (count < target) {
                         const nextValue = count + increment;
-                        // Validar que no se pase del target en la última suma
                         const finalValue = nextValue > target ? target : nextValue;
                         
-                        // Reinyectar los prefijos/sufijos según el bloque
                         if (counter.getAttribute('data-target') === "20") {
                             counter.innerText = `+${finalValue}M`;
                         } else {
                             counter.innerText = `+${finalValue}`;
                         }
-                        
                         setTimeout(updateCount, 25);
                     } else {
-                        if (counter.getAttribute('data-target') === "20") {
-                            counter.innerText = `+${target}M`;
-                        } else {
-                            counter.innerText = `+${target}`;
-                        }
+                        counter.innerText = counter.getAttribute('data-target') === "20" ? `+${target}M` : `+${target}`;
                     }
                 };
                 updateCount();
             };
 
-            // Intersection Observer para disparar la animación SOLO cuando el usuario ve la sección
-            const observerOptions = {
-                threshold: 0.3 // Se dispara cuando el 30% de la sección es visible
-            };
-
             const observer = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
                     if(entry.isIntersecting) {
-                        const currentCounter = entry.target;
-                        startCounting(currentCounter);
-                        observer.unobserve(currentCounter); // Deja de observar una vez animado
+                        startCounting(entry.target);
+                        observer.unobserve(entry.target);
                     }
                 });
-            }, observerOptions);
+            }, { threshold: 0.3 });
 
             counters.forEach(counter => observer.observe(counter));
+
+            // 4. Lógica de Apertura y Cierre del Libro de Reclamaciones (Modal)
+            const modalLR = document.getElementById("modalLR");
+            const openLR = document.getElementById("openLR");
+            const closeLR = document.getElementById("closeLR");
+
+            openLR.addEventListener("click", (e) => {
+                e.preventDefault();
+                modalLR.classList.add("active");
+            });
+
+            closeLR.addEventListener("click", () => {
+                modalLR.classList.remove("active");
+            });
+
+            // Cerrar modal al hacer clic fuera del recuadro blanco
+            window.addEventListener("click", (e) => {
+                if (e.target === modalLR) {
+                    modalLR.classList.remove("active");
+                }
+            });
         });
+
+        // 5. Envío de Formularios (Simulación UX con alertas)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert("Solicitud técnica enviada correctamente. Un Ingeniero de Soluciones Corporativas se comunicará con usted dentro de las próximas 24 horas.");
+            event.target.reset();
+        }
+
+        function handleLRSubmit(event) {
+            event.preventDefault();
+            alert("Su reclamo/queja ha sido ingresado al sistema. Se ha generado un código correlativo enviado a su casilla. Atenderemos el caso dentro del plazo legal.");
+            document.getElementById("modalLR").classList.remove("active");
+            event.target.reset();
+        }
     </script>
 </body>
 </html>
