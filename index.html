@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JJC Ingeniería y Construcción - Prototipo Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- REGLAS GLOBALES Y VARIABLES --- */
+        :root {
+            --azul-corporativo: #0F2C59;
+            --amarillo-industrial: #FFC107;
+            --amarillo-hover: #E0A800;
+            --gris-concreto: #F4F6F9;
+            --gris-oscuro: #1E2229;
+            --blanco: #FFFFFF;
+            --fuente-titulos: 'Montserrat', sans-serif;
+            --fuente-cuerpo: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            color: var(--gris-oscuro);
+            background-color: var(--blanco);
+            overflow-x: hidden;
+        }
+
+        /* --- 1. HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--azul-corporativo); /* Fallback si falla el video */
+            color: var(--blanco);
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        /* Video de fondo con overlay oscuro para legibilidad */
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            opacity: 0.4; /* Filtro oscuro implícito */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: var(--fuente-titulos);
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Botones B2B */
+        .hero-ctas {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            font-family: var(--fuente-titulos);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--amarillo-industrial);
+            color: var(--azul-corporativo);
+            border: 2px solid var(--amarillo-industrial);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--amarillo-hover);
+            border-color: var(--amarillo-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--blanco);
+            border: 2px solid var(--blanco);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--blanco);
+            color: var(--azul-corporativo);
+            transform: translateY(-2px);
+        }
+
+        /* --- 2. SECCIÓN CONTADORES (EL FACTOR JJC) --- */
+        .counters-section {
+            background-color: var(--gris-concreto);
+            padding: 80px 20px;
+            border-bottom: 4px solid var(--amarillo-industrial); /* Detalle industrial */
+        }
+
+        .counters-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .counter-card {
+            background: var(--blanco);
+            padding: 40px 20px;
+            border-radius: 6px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-top: 3px solid transparent;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .counter-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--amarillo-industrial);
+        }
+
+        .counter-number {
+            font-family: var(--fuente-titulos);
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--azul-corporativo);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .counter-title {
+            font-family: var(--fuente-cuerpo);
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--gris-oscuro);
+            line-height: 1.4;
+        }
+
+        /* --- ANIMACIONES Y RESPONSIVE --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1.05rem;
+            }
+            .counters-section {
+                padding: 50px 20px;
+            }
+            .counter-number {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <video class="hero-video" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1200">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-heavy-construction-machinery-working-on-site-41613-large.mp4" type="video/mp4">
+        </video>
+        
+        <div class="hero-content">
+            <h1>Construyendo la infraestructura que transforma el futuro</h1>
+            <p>Más de 65 años de ingeniería de alta complejidad, solidez financiera y soluciones sostenibles para los sectores más exigentes de la región.</p>
+            <div class="hero-ctas">
+                <a href="#proyectos" class="btn btn-primary">Ver Nuestros Proyectos</a>
+                <a href="#contacto" class="btn btn-secondary">Contactar a un Consultor</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="counters-section">
+        <div class="counters-container">
+            
+            <div class="counter-card">
+                <span class="counter-number" data-target="65">+0</span>
+                <span class="counter-title">Años de Trayectoria Ininterrumpida</span>
+            </div>
+
+            <div class="counter-card">
+                <span class="counter-number" data-target="150">+0</span>
+                <span class="counter-title">Megaproyectos Entregados con Éxito</span>
+            </div>
+
+            <div class="counter-card">
+                <span class="counter-number" data-target="20">+0M</span>
+                <span class="counter-title">Horas Hombre Sin Accidentes Incapacitantes</span>
+            </div>
+
+            <div class="counter-card">
+                <span class="counter-number" data-target="3500">+0</span>
+                <span class="counter-title">Colaboradores Activos en la Región</span>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const counters = document.querySelectorAll('.counter-number');
+            const speed = 60; // Controla la velocidad de la animación (menor número = más rápido)
+
+            const startCounting = (counter) => {
+                const target = +counter.getAttribute('data-target');
+                const updateCount = () => {
+                    const count = +counter.innerText.replace(/[+\-M]/g, ''); // Limpia caracteres no numéricos para el cálculo
+                    
+                    // Determinar el incremento
+                    const increment = Math.ceil(target / speed);
+
+                    if (count < target) {
+                        const nextValue = count + increment;
+                        // Validar que no se pase del target en la última suma
+                        const finalValue = nextValue > target ? target : nextValue;
+                        
+                        // Reinyectar los prefijos/sufijos según el bloque
+                        if (counter.getAttribute('data-target') === "20") {
+                            counter.innerText = `+${finalValue}M`;
+                        } else {
+                            counter.innerText = `+${finalValue}`;
+                        }
+                        
+                        setTimeout(updateCount, 25);
+                    } else {
+                        if (counter.getAttribute('data-target') === "20") {
+                            counter.innerText = `+${target}M`;
+                        } else {
+                            counter.innerText = `+${target}`;
+                        }
+                    }
+                };
+                updateCount();
+            };
+
+            // Intersection Observer para disparar la animación SOLO cuando el usuario ve la sección
+            const observerOptions = {
+                threshold: 0.3 // Se dispara cuando el 30% de la sección es visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        const currentCounter = entry.target;
+                        startCounting(currentCounter);
+                        observer.unobserve(currentCounter); // Deja de observar una vez animado
+                    }
+                });
+            }, observerOptions);
+
+            counters.forEach(counter => observer.observe(counter));
+        });
+    </script>
+</body>
+</html>
